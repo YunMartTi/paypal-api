@@ -13,6 +13,22 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+    'paypal' => [
+
+        'mode' => env('PAYPAL_MODE', 'sandbox'),
+
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+
+        'client_secret' => env('PAYPAL_CLIENT_SECRET'),
+
+        'base_url' => env(
+            'PAYPAL_MODE',
+            'sandbox'
+        ) === 'sandbox'
+            ? 'https://api-m.sandbox.paypal.com'
+            : 'https://api-m.paypal.com',
+
+    ],
 
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
